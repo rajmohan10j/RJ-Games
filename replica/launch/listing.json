@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ChessStream",
+  "description": "Play chess. Stream live to YouTube. Get AI mentor analysis. All in one platform.",
+  "owner": {
+    "name": "ChessStream Team",
+    "url": "https://chessstream.com"
+  },
+  "plugins": [
+    {
+      "name": "ChessStream",
+      "description": "Play chess, stream live to YouTube, get AI mentor analysis. Free tier forever. Pro: $8/mo. Mentor: $25/mo.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://chessstream.com"
+    }
+  ]
+}

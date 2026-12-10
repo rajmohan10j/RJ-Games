@@ -1,0 +1,25 @@
+feature,area,priority,original,clone,notes
+Play live chess (blitz/bullet/rapid),Gameplay,must,yes,yes,Core loop - UI + Socket.IO server + frontend integration done
+Play daily chess,Gameplay,should,yes,yes,Daily chess page with days-per-move time controls, notifications
+Solve puzzles,Training,should,yes,yes,Puzzle page with hints, progress, solution
+Interactive lessons,Training,could,yes,no,
+Join/create clubs,Social,should,yes,yes,Club creation, members, chat, events API done
+News feed / articles,Content,could,yes,no,
+Watch live games,Spectating,should,yes,yes,Feed cards with auto-play previews done
+"Stream game to social media (YouTube/FB/Twitch)",Streaming,must,no,yes,UI + Restream API + Go Live page + MediaRecorder done
+Premium subscription,Monetization,should,yes,no,Tiers and checkout
+Profile & stats,Profile,should,yes,yes,Real data from DB - ratings, game history, streaks, time control breakdown
+Tournaments,Competition,should,yes,yes,Tournament creation, registration, Swiss/Elim/RR brackets, pairings
+"Chat (game, club, stream)",Social,should,yes,yes,Real-time game chat implemented via Socket.IO
+Mobile app (iOS/Android),Platform,could,yes,no,Out of scope for web MVP
+Stream overlay (chat on stream),Streaming,could,no,no,Viewer chat appears on broadcast
+Clip & share highlight,Streaming,could,no,no,Save game highlight to social
+Viewer emoji reactions,Streaming,could,no,no,Emoji reactions on live stream
+Mentor live observation,Mentor,must,no,yes,Mentor observation page with real-time annotations done
+Mentor post-game replay,Mentor,must,no,yes,Annotated replay page with move slider, engine eval done
+Mentor annotations,Mentor,must,no,yes,Real-time sync via Socket.IO + annotation UI done
+Personalized puzzles,Mentor,must,no,yes,Puzzle page with hints, progress, solution + dashboard done
+Mentor dashboard,Mentor,should,no,yes,Sessions, students, puzzles, earnings tabs done
+Annotated replay,Replay,must,no,yes,Move slider, engine eval, annotations done
+Stream setup & Go Live,Streaming,must,no,yes,Go Live page + YouTube OAuth + MediaRecorder done
+YouTube OAuth callback,Streaming,must,no,yes,OAuth callback handler done

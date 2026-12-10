@@ -1,0 +1,40 @@
+{
+  "name": "ChessStream",
+  "candidates": ["ChessStream", "BoardCast", "MoveLive", "CheckMate", "ChessFlow"],
+  "avoid": ["Chess.com", "Twitch", "YouTube Gaming", "Chess24", "Lichess"],
+  "domains": ["chessstream.com", "boardcast.io", "movelive.app", "checkmate.gg", "chessflow.app"],
+  "avoid_colors": ["#006bff", "#6441a5", "#ff4500"],
+  "palette": {
+    "bg": "#0d1117",
+    "surface": "#161b22",
+    "border": "#484f58",
+    "border_input": "#58a6ff",
+    "text": "#e6edf3",
+    "text_muted": "#8b949e",
+    "accent": "#58a6ff",
+    "on_accent": "#0d1117",
+    "danger": "#f85149",
+    "success": "#3fb950",
+    "warning": "#d29922",
+    "board_light": "#f0d9b5",
+    "board_dark": "#b58863",
+    "mentor_accent": "#bb86fc"
+  },
+  "voice": {
+    "traits": ["Direct", "Strategic", "Welcoming"],
+    "do_not": ["blunt", "manipulative", "pandering"],
+    "rewrites": {
+      "sign_up": "Join the board",
+      "login": "Enter the game",
+      "new_game": "New game",
+      "play_now": "Play",
+      "watch_live": "Watch live",
+      "find_mentor": "Find a mentor",
+      "create_club": "Start a club",
+      "join_tournament": "Enter tournament",
+      "stream_live": "Go live",
+      "error": "Something went wrong. Try again.",
+      "empty_state": "No games yet. Start one?"
+    }
+  }
+}
