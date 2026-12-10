@@ -61,6 +61,17 @@ test-results/
 *.swp
 *.swo
 
-# OS generated
-.DS_Store
+# OS
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Build outputs
+*.log
+*.tsbuildinfo
+
+# Zip files
+*.zip
+
+# Test results
+test-results/
