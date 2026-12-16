@@ -264,7 +264,6 @@ export default function ClubsPage() {
                     Join
                   </button>
                 </div>
-              </Link>
             ))}
           )}
         </div>
