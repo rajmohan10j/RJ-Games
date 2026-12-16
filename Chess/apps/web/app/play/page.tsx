@@ -132,9 +132,9 @@ export default function PlayPage() {
           <span className="text-xl font-bold text-text">ChessStream</span>
         </div>
         <nav className="flex items-center gap-4">
-          <a href="/play" className="text-accent font-medium">Play</a>
-          <a href="/learn" className="text-text-muted hover:text-text">Learn</a>
-          <a href="/watch" className="text-text-muted hover:text-text">Watch</a>
+          <Link href="/play" className="text-accent font-medium">Play</Link>
+          <Link href="/learn" className="text-text-muted hover:text-text">Learn</Link>
+          <Link href="/watch" className="text-text-muted hover:text-text">Watch</Link>
           <div className={`w-3 h-3 rounded-full ${connected ? 'bg-success' : 'bg-danger'}`} title={connected ? 'Connected' : 'Disconnected'} />
           <div className="w-8 h-8 rounded-full bg-surface-elevated border border-border flex items-center justify-center">
             <span className="text-sm font-medium text-text">U</span>

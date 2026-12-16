@@ -157,11 +157,11 @@ export default function ProfilePage() {
           <span className="text-xl font-bold text-text">ChessStream</span>
         </div>
         <nav className="flex items-center gap-4">
-          <Link href="/play" className="text-text-muted hover:text-text">Play</a>
-          <Link href="/learn" className="text-text-muted hover:text-text">Learn</a>
-          <Link href="/watch" className="text-text-muted hover:text-text">Watch</a>
-          <Link href="/stream" className="text-text-muted hover:text-text">Stream</a>
-          <Link href="/mentor" className="text-text-muted hover:text-text">Mentor</a>
+          <Link href="/play" className="text-text-muted hover:text-text">Play</Link>
+          <Link href="/learn" className="text-text-muted hover:text-text">Learn</Link>
+          <Link href="/watch" className="text-text-muted hover:text-text">Watch</Link>
+          <Link href="/stream" className="text-text-muted hover:text-text">Stream</Link>
+          <Link href="/mentor" className="text-text-muted hover:text-text">Mentor</Link>
           <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-on-accent font-bold">
             {profile.username[0].toUpperCase()}
           </div>
