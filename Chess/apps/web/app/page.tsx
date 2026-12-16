@@ -10,10 +10,10 @@ export default function LandingPage() {
           <span className="text-xl font-bold text-text">ChessStream</span>
         </div>
         <nav className="flex items-center gap-4">
-          <a href="/play" className="text-text-muted hover:text-text text-sm font-medium">Play</a>
-          <a href="/learn" className="text-text-muted hover:text-text text-sm font-medium">Learn</a>
-          <a href="/watch" className="text-text-muted hover:text-text text-sm font-medium">Watch</a>
-          <a href="/login" className="px-4 py-2 bg-accent text-on-accent rounded-md text-sm font-medium hover:bg-accent-hover transition-colors">Sign In</a>
+          <Link href="/play" className="text-text-muted hover:text-text text-sm font-medium">Play</Link>
+          <Link href="/learn" className="text-text-muted hover:text-text text-sm font-medium">Learn</Link>
+          <Link href="/watch" className="text-text-muted hover:text-text text-sm font-medium">Watch</Link>
+          <Link href="/login" className="px-4 py-2 bg-accent text-on-accent rounded-md text-sm font-medium hover:bg-accent-hover transition-colors">Sign In</Link>
         </nav>
       </header>
 
@@ -79,9 +79,9 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-text-muted text-sm">
           <p>© 2026 ChessStream. Clean-room rebuild. Not affiliated with Chess.com.</p>
           <nav className="flex gap-6">
-            <a href="/privacy" className="hover:text-text">Privacy</a>
-            <a href="/terms" className="hover:text-text">Terms</a>
-            <a href="/contact" className="hover:text-text">Contact</a>
+            <Link href="/privacy" className="hover:text-text">Privacy</Link>
+            <Link href="/terms" className="hover:text-text">Terms</Link>
+            <Link href="/contact" className="hover:text-text">Contact</Link>
           </nav>
         </div>
       </footer>

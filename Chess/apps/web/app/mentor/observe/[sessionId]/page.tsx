@@ -119,7 +119,7 @@ export default function MentorObservePage() {
           <span className="px-2 py-1 bg-mentor-accent/10 text-mentor-accent rounded text-xs font-medium">MENTOR VIEW</span>
         </div>
         <nav className="flex items-center gap-4">
-          <a href="/mentor" className="text-text-muted hover:text-text">Dashboard</a>
+          <Link href="/mentor" className="text-text-muted hover:text-text">Dashboard</Link>
         </nav>
       </header>
 

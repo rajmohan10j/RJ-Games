@@ -116,8 +116,8 @@ export default function MentorDashboardPage() {
           <span className="px-2 py-1 bg-mentor-accent/10 text-mentor-accent rounded text-xs font-medium">MENTOR DASHBOARD</span>
         </div>
         <nav className="flex items-center gap-4">
-          <a href="/play" className="text-text-muted hover:text-text">Play</a>
-          <a href="/watch" className="text-text-muted hover:text-text">Watch</a>
+          <Link href="/play" className="text-text-muted hover:text-text">Play</Link>
+          <Link href="/watch" className="text-text-muted hover:text-text">Watch</Link>
         </nav>
       </header>
 

@@ -222,13 +222,13 @@ export default function DailyGamePage() {
           <span className="text-xl font-bold text-text">ChessStream</span>
         </div>
         <nav className="flex items-center gap-4">
-          <Link href="/play" className="text-text-muted hover:text-text">Play</a>
-          <Link href="/daily" className="text-accent font-medium">Daily</a>
-          <Link href="/watch" className="text-text-muted hover:text-text">Watch</a>
-          <Link href="/stream" className="text-text-muted hover:text-text">Stream</a>
-          <Link href="/mentor" className="text-text-muted hover:text-text">Mentor</a>
-          <Link href="/clubs" className="text-text-muted hover:text-text">Clubs</a>
-          <Link href="/tournaments" className="text-text-muted hover:text-text">Tournaments</a>
+          <Link href="/play" className="text-text-muted hover:text-text">Play</Link>
+          <Link href="/daily" className="text-accent font-medium">Daily</Link>
+          <Link href="/watch" className="text-text-muted hover:text-text">Watch</Link>
+          <Link href="/stream" className="text-text-muted hover:text-text">Stream</Link>
+          <Link href="/mentor" className="text-text-muted hover:text-text">Mentor</Link>
+          <Link href="/clubs" className="text-text-muted hover:text-text">Clubs</Link>
+          <Link href="/tournaments" className="text-text-muted hover:text-text">Tournaments</Link>
         </nav>
       </header>
 

@@ -1,43 +1,42 @@
 /** @type {import('next').NextConfig} */
+import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const require = createRequire(import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  productionBrowserSourceMaps: false,
-  swcMinify: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+
+  transpilePackages: ['chess.js', 'chessboardjsx', '@supabase/supabase-js', 'socket.io-client'],
+
   experimental: {
     optimizePackageImports: ['chess.js', 'chessboardjsx', '@supabase/supabase-js', 'socket.io-client'],
   },
-  webpack: (config, { isServer, dev }) => {
-    config.parallelism = 1;
-    config.cache = false;
-    config.optimization = {
-      minimize: false,
-      splitChunks: false,
-      concatenateModules: false,
+
+  webpack(config) {
+    // Add path aliases for webpack with absolute paths
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': __dirname,
+      '@/hooks': join(__dirname, 'hooks'),
+      '@/components': join(__dirname, 'components'),
+      '@/lib': join(__dirname, 'lib'),
+      '@/app': join(__dirname, 'app'),
+      '@/hooks/*': join(__dirname, 'hooks/*'),
+      '@/components/*': join(__dirname, 'components/*'),
+      '@/lib/*': join(__dirname, 'lib/*'),
+      '@/app/*': join(__dirname, 'app/*'),
     };
+
     return config;
   },
-  productionBrowserSourceMaps: false,
-  swcMinify: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  onDemandEntries: {
-    maxInactiveAge: 5000,
-    pagesBufferLength: 1,
-  },
-  output: 'standalone',
-  compress: false,
-  poweredByHeader: false,
-  generateEtags: false,
-}
 
-export default nextConfig
+  swcMinify: true,
+  productionBrowserSourceMaps: false,
+};
+
+export default nextConfig;

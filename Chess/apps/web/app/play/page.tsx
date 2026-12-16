@@ -249,9 +249,9 @@ export default function PlayPage() {
 
           <div className="pt-4 border-t border-border">
             <h3 className="font-semibold text-text mb-2">Stream</h3>
-            <a href="/stream" className="w-full py-2 bg-accent text-on-accent rounded-md font-medium text-center block hover:bg-accent-hover transition-colors">
+            <Link href="/stream" className="w-full py-2 bg-accent text-on-accent rounded-md font-medium text-center block hover:bg-accent-hover transition-colors">
               Go Live on YouTube
-            </a>
+            </Link>
           </div>
         </aside>
       </main>
