@@ -127,8 +127,6 @@ export default function ClubPage() {
   useEffect(() => {
     if (!clubId || !accessToken) return
 
-    // We'll use the same socket connection but for club chat
-    // For now, poll for messages
     const fetchMessages = async () => {
       try {
         const res = await fetch(`/api/clubs/${clubId}/chat?limit=50`, {
@@ -330,101 +328,102 @@ export default function ClubPage() {
             )}
           </div>
         </div>
+      </div>
 
-        {/* Description */}
-        {club.description && (
-          <div className="px-4 py-4 bg-bg border-b border-border">
-            <p className="text-text-muted max-w-6xl mx-auto">{club.description}</p>
-          </div>
-        )}
+      {/* Description */}
+      {club.description && (
+        <div className="px-4 py-4 bg-bg border-b border-border">
+          <p className="text-text-muted max-w-6xl mx-auto">{club.description}</p>
+        </div>
+      )}
 
-        {/* Tabs */}
-        <nav className="flex border-b border-border bg-surface px-4" role="tablist">
-          {[
-            { id: 'overview', label: 'Overview', icon: 'home' },
-            { id: 'members', label: 'Members', icon: 'users' },
-            { id: 'chat', label: 'Chat', icon: 'message' },
-            { id: 'events', label: 'Events', icon: 'calendar' },
-          ].map(tab => (
-            <button
-              key={tab.id}
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ${
-                activeTab === tab.id
-                  ? 'border-accent text-accent'
-                  : 'border-transparent text-text-muted hover:text-text'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </nav>
+      {/* Tabs */}
+      <nav className="flex border-b border-border bg-surface px-4" role="tablist">
+        {[
+          { id: 'overview', label: 'Overview', icon: 'home' },
+          { id: 'members', label: 'Members', icon: 'users' },
+          { id: 'chat', label: 'Chat', icon: 'message' },
+          { id: 'events', label: 'Events', icon: 'calendar' },
+        ].map(tab => (
+          <button
+            key={tab.id}
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id as any)}
+            className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ${
+              activeTab === tab.id
+                ? 'border-accent text-accent'
+                : 'border-transparent text-text-muted hover:text-text'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </nav>
 
-        {/* Tab Content */}
-        <main className="flex-1 max-w-6xl mx-auto w-full p-4">
-          {activeTab === 'overview' && (
-            <div className="space-y-6">
-              {/* About */}
-              <div className="bg-surface border border-border rounded-xl p-6">
-                <h2 className="text-lg font-bold text-text mb-4">About</h2>
-                <p className="text-text-muted">{club.description || 'No description yet.'}</p>
-                <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                  <div>
-                    <p className="text-text-muted">Owner</p>
-                    <p className="font-medium text-text">{club.owner.username}</p>
-                  </div>
-                  <div>
-                    <p className="text-text-muted">Members</p>
-                    <p className="font-medium text-text">{club.member_count}</p>
-                  </div>
-                  <div>
-                    <p className="text-text-muted">Created</p>
-                    <p className="font-medium text-text">{new Date(club.created_at).toLocaleDateString()}</p>
-                  </div>
-                  <div>
-                    <p className="text-text-muted">Type</p>
-                    <p className="font-medium text-text">{club.is_private ? 'Private' : 'Public'}</p>
-                  </div>
+      {/* Tab Content */}
+      <main className="flex-1 max-w-6xl mx-auto w-full p-4">
+        {activeTab === 'overview' && (
+          <div className="space-y-6">
+            {/* About */}
+            <div className="bg-surface border border-border rounded-xl p-6">
+              <h2 className="text-lg font-bold text-text mb-4">About</h2>
+              <p className="text-text-muted">{club.description || 'No description yet.'}</p>
+              <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div>
+                  <p className="text-text-muted">Owner</p>
+                  <p className="font-medium text-text">{club.owner.username}</p>
+                </div>
+                <div>
+                  <p className="text-text-muted">Members</p>
+                  <p className="font-medium text-text">{club.member_count}</p>
+                </div>
+                <div>
+                  <p className="text-text-muted">Created</p>
+                  <p className="font-medium text-text">{new Date(club.created_at).toLocaleDateString()}</p>
+                </div>
+                <div>
+                  <p className="text-text-muted">Type</p>
+                  <p className="font-medium text-text">{club.is_private ? 'Private' : 'Public'}</p>
                 </div>
               </div>
+            </div>
 
-              {/* Upcoming Events */}
-              {events.length > 0 && (
-                <div className="bg-surface border border-border rounded-xl p-6">
-                  <h2 className="text-lg font-bold text-text mb-4">Upcoming Events</h2>
-                  <div className="space-y-3">
-                    {events.slice(0, 3).map(event => (
-                      <Link
-                        key={event.id}
-                        href={`/clubs/${clubId}/events/${event.id}`}
-                        className="flex items-center justify-between p-3 bg-bg rounded-lg border border-border hover:border-accent/50 transition-colors"
-                      >
-                        <div>
-                          <h4 className="font-medium text-text">{event.title}</h4>
-                          <p className="text-text-muted text-sm">{event.description || 'No description'}</p>
-                          <p className="text-text-muted text-xs">
-                            {new Date(event.start_at).toLocaleString()} • {event.event_type}
-                          </p>
-                        </div>
-                        <span className="px-2 py-1 bg-accent/10 text-accent rounded text-xs font-medium">
-                          {event.event_type}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                  {events.length > 3 && (
+            {/* Upcoming Events */}
+            {events.length > 0 && (
+              <div className="bg-surface border border-border rounded-xl p-6">
+                <h2 className="text-lg font-bold text-text mb-4">Upcoming Events</h2>
+                <div className="space-y-3">
+                  {events.slice(0, 3).map(event => (
                     <Link
-                      href={`/clubs/${clubId}/events`}
-                      className="mt-4 inline-block px-4 py-2 bg-accent text-on-accent rounded-md font-medium hover:bg-accent-hover"
+                      key={event.id}
+                      href={`/clubs/${clubId}/events/${event.id}`}
+                      className="flex items-center justify-between p-3 bg-bg rounded-lg border border-border hover:border-accent/50 transition-colors"
                     >
-                      View All Events
+                      <div>
+                        <h4 className="font-medium text-text">{event.title}</h4>
+                        <p className="text-text-muted text-sm">{event.description || 'No description'}</p>
+                        <p className="text-text-muted text-xs">
+                          {new Date(event.start_at).toLocaleString()} • {event.event_type}
+                        </p>
+                      </div>
+                      <span className="px-2 py-1 bg-accent/10 text-accent rounded text-xs font-medium">
+                        {event.event_type}
+                      </span>
                     </Link>
-                  )}
+                  ))}
                 </div>
-              )}
+                {events.length > 3 && (
+                  <Link
+                    href={`/clubs/${clubId}/events`}
+                    className="mt-4 inline-block px-4 py-2 bg-accent text-on-accent rounded-md font-medium hover:bg-accent-hover"
+                  >
+                    View All Events
+                  </Link>
+                )}
+              </div>
             )}
+          )}
 
           {activeTab === 'members' && (
             <div className="space-y-4">
@@ -470,7 +469,8 @@ export default function ClubPage() {
                   </Link>
                 ))}
               </div>
-            )}
+            </div>
+          )}
 
           {activeTab === 'chat' && (
             <div className="flex flex-col h-[calc(100vh-200px)]">
@@ -498,6 +498,7 @@ export default function ClubPage() {
                     </div>
                   ))}
                 )}
+              </div>
 
               {/* Chat Input */}
               <form onSubmit={handleSendMessage} className="p-4 border-t border-border bg-surface">
@@ -520,7 +521,8 @@ export default function ClubPage() {
                   </button>
                 </div>
               </form>
-            )}
+            </div>
+          )}
 
           {activeTab === 'events' && (
             <div className="space-y-4">
