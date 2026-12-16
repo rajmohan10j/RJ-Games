@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'chessboardjsx'
 import { useSocket } from '@/hooks/useSocket'
@@ -112,7 +111,7 @@ export default function DailyPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`,
+          Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify({ opponentId: newGameOpponent, timeControl: newGameTimeControl }),
       })
@@ -308,7 +307,8 @@ export default function DailyPage() {
                           <span>{Math.floor(i/2)+1}. {move.san}</span>
                           <span className="text-text-muted">{move.color === 'w' ? '♙' : '♟'}</span>
                         </div>
-                      ))}
+                      ))
+                    )}
                   </div>
                 </div>
                 {error && <div className="mb-4 p-2 bg-danger/10 border border-danger text-danger rounded text-sm">{error}</div>}
