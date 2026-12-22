@@ -244,8 +244,9 @@ export default function PlayPage() {
                     Send
                   </button>
                 </form>
-              )}
-            </div>
+              </div>
+            )}
+          </div>
 
           <div className="pt-4 border-t border-border">
             <h3 className="font-semibold text-text mb-2">Stream</h3>
