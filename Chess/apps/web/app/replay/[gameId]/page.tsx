@@ -414,7 +414,6 @@ export default function ReplayPage() {
           </aside>
         </main>
       </div>
-    </div>
   )
 }
 
