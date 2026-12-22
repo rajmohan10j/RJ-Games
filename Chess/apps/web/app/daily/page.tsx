@@ -242,7 +242,7 @@ export default function DailyPage() {
                 <div className="flex items-center gap-2">
                   <div className={`px-3 py-1 rounded text-sm font-medium ${selectedGame?.myTurn ? 'bg-success/10 text-success' : 'bg-text-muted/10 text-text-muted'}`}>
                     {selectedGame?.myTurn ? 'Your Turn' : "Opponent's Turn"}
-                  </span>
+                  </div>
                   {selectedGame && (
                     <span className={`px-2 py-1 rounded text-sm font-medium ${
                       selectedGame.hoursRemaining <= 0 ? 'bg-danger/10 text-danger' :
@@ -277,6 +277,7 @@ export default function DailyPage() {
                   <button onClick={() => setOrientation(o => o === 'white' ? 'black' : 'white')} className="px-3 py-1 bg-surface border border-border rounded-md text-sm hover:bg-surface-elevated">
                     Flip Board
                   </button>
+                </div>
                 </div>
               </section>
 
