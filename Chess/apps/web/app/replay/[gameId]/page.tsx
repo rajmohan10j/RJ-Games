@@ -410,6 +410,8 @@ export default function ReplayPage() {
                 ))
               )}
             </div>
+          </div>
+          </div>
           </aside>
         </main>
       </div>
