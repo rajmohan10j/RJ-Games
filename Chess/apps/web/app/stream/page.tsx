@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState } from 'react'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'chessboardjsx'
 import { useStreaming } from '@/hooks/useStreaming'
@@ -18,7 +18,7 @@ export default function StreamPage() {
   const { user, accessToken } = useAuth()
   const [gameId, setGameId] = useState<string | null>(null)
   const [showGameSelector, setShowGameSelector] = useState(true)
-  const [canvasRef, setCanvasRef] = useRef<HTMLCanvasElement>(null)
+  const [canvasRef, setCanvasRef] = useState<HTMLCanvasElement | null>(null)
 
   const {
     state,
@@ -119,7 +119,6 @@ export default function StreamPage() {
               <section className="flex-1 flex flex-col items-center gap-4">
                 <div className="bg-surface-elevated rounded-lg p-4 border border-border shadow-lg w-full max-w-[600px]">
                   <Chessboard
-                    ref={setCanvasRef}
                     position={new Chess().fen()}
                     orientation="white"
                     onPieceDrop={() => false}
@@ -132,6 +131,7 @@ export default function StreamPage() {
                     style={{ width: '100%', maxWidth: 520, aspectRatio: '1/1' }}
                   />
                 </div>
+                <canvas ref={setCanvasRef} width={520} height={520} className="hidden" />
 
                 <div className="flex gap-2 flex-wrap justify-center mt-4">
                   <button
@@ -178,8 +178,8 @@ export default function StreamPage() {
                 </div>
               </div>
             </div>
-          }
-        </div>
+          </div>
+        )}
       </main>
     </div>
   )
