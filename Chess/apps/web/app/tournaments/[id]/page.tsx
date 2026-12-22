@@ -18,6 +18,8 @@ interface Tournament {
   status: string
   prize_pool_cents: number
   round_count: number
+  current_round?: number
+  organizer_id?: string
   pairing_method: string
   participant_count: number
   user_registration: any
@@ -159,9 +161,6 @@ export default function TournamentPage() {
     arena: 'Arena',
   }
 
-  const accessToken = typeof document !== 'undefined'
-    ? document.cookie.split('; ').find(row => row.startsWith('access_token='))?.split('=')[1] || null
-    : null
 
   if (loading) {
     return (
@@ -188,9 +187,6 @@ export default function TournamentPage() {
   const isOrganizer = tournament.organizer_id === accessToken // simplified
   const canRegister = tournament.status === 'registration_open' && !tournament.user_registration
   const isFull = tournament.participant_count >= tournament.max_participants
-
-  const formatCurrency = (cents: number) => cents > 0 ? `$${(cents / 100).toFixed(2)}` : 'Free'
-  const formatDate = (dateStr: string) => new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
   return (
     <div className="min-h-screen flex flex-col bg-bg">
@@ -324,7 +320,7 @@ export default function TournamentPage() {
                 key={tab.id}
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => setActiveTab(tab.id as typeof activeTab)}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === tab.id
                     ? 'border-accent text-accent'
@@ -333,7 +329,7 @@ export default function TournamentPage() {
               >
                 {tab.label}
               </button>
-            )}
+            ))}
           </div>
 
           {activeTab === 'info' && (
@@ -407,7 +403,8 @@ export default function TournamentPage() {
                   </tbody>
                 </table>
               </div>
-            )}
+            </div>
+          )}
 
             {activeTab === 'pairings' && (
               <div className="space-y-4">
@@ -434,6 +431,7 @@ export default function TournamentPage() {
                                   <>
                                     <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-on-accent text-sm font-bold">
                                       {pairing.white.username[0].toUpperCase()}
+                                    </div>
                                     </>
                                     <div>
                                       <p className="font-medium text-text">{pairing.white.username}</p>
@@ -502,9 +500,8 @@ export default function TournamentPage() {
                 </div>
               </div>
             )}
-          </main>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
