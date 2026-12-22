@@ -301,7 +301,8 @@ export default function ProfilePage() {
                   Rating history chart coming soon
                 </div>
               </div>
-            )}
+            </div>
+          )}
 
             {activeTab === 'games' && (
               <div className="space-y-4">
