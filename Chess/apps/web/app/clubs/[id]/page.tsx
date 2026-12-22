@@ -422,6 +422,7 @@ export default function ClubPage() {
                   </Link>
                 )}
               </div>
+              </div>
             )}
           )}
 
