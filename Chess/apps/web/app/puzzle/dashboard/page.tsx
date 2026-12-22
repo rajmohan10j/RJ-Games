@@ -182,7 +182,7 @@ function PuzzleCard({ puzzle }: { puzzle: any }) {
   }
 
   return (
-    <Link href={`/puzzle/${puzzle.id}`} className="bg-surface border border-border rounded-xl p-4 hover:border-accent/50 transition-colors">
+    <article className="bg-surface border border-border rounded-xl p-4 hover:border-accent/50 transition-colors">
       <div className="flex justify-between items-start mb-3">
         <span className={`px-2 py-1 rounded text-xs font-medium ${{
           new: 'bg-accent/10 border-accent text-accent',
@@ -206,9 +206,9 @@ function PuzzleCard({ puzzle }: { puzzle: any }) {
       </div>
 
       <div className="flex gap-2">
-        <button className="flex-1 py-2 bg-mentor-accent text-white rounded-md font-medium text-sm hover:opacity-90">
+        <Link href={`/puzzle/${puzzle.id}`} className="flex-1 py-2 bg-mentor-accent text-white rounded-md font-medium text-sm text-center hover:opacity-90">
           {puzzle.status === 'new' ? 'Start' : puzzle.status === 'attempted' ? 'Continue' : 'Review'}
-        </button>
+        </Link>
         <button className="flex-1 py-2 bg-surface border border-border rounded-md text-text font-medium text-sm hover:bg-surface-elevated">
           Analyze
         </button>
@@ -225,6 +225,6 @@ function PuzzleCard({ puzzle }: { puzzle: any }) {
           </span>
         )}
       </div>
-    </div>
+    </article>
   )
 }
