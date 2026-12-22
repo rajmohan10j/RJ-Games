@@ -112,7 +112,6 @@ export default function DailyGamePage() {
       const lastMoveAt = new Date(gameData?.startedAt || Date.now()) // Simplified
       const now = new Date()
       const hoursElapsed = (now.getTime() - lastMoveAt.getTime()) / (1000 * 60 * 60)
-      const daysPerMove = parseInt(gameData?.timeControl?.replace('d', '') || '3', 10)
       const hoursRemaining = Math.max(0, daysPerMove * 24 - hoursElapsed)
       setHoursRemaining(hoursRemaining)
     }
