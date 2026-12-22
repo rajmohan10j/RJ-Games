@@ -6,9 +6,9 @@ async function hasPlayedBefore(supabase: any, tournamentId: string, userId1: str
   const { data } = await supabase
     .from('tournament_pairings')
     .select('id')
-    .eq('white_id', userId1)
-    .eq('black_id', userId2)
-    .single()
+    .eq('tournament_id', tournamentId)
+    .or(`and(white_id.eq.${userId1},black_id.eq.${userId2}),and(white_id.eq.${userId2},black_id.eq.${userId1})`)
+    .maybeSingle()
   return !!data
 }
 
@@ -25,12 +25,18 @@ async function generateSwissPairings(supabase: any, tournamentId: string, tourna
   for (const player of standings || []) {
     if (used.has(player.user_id)) continue
 
-    const opponent = (standings || []).find(p =>
-      !used.has(p.user_id) &&
-      p.user_id !== player.user_id &&
-      Math.abs(p.score - player.score) <= 0.5 &&
-      !(await hasPlayedBefore(supabase, tournamentId, player.user_id, p.user_id))
-    )
+    let opponent
+    for (const candidate of standings || []) {
+      if (
+        used.has(candidate.user_id) ||
+        candidate.user_id === player.user_id ||
+        Math.abs(candidate.score - player.score) > 0.5
+      ) continue
+      if (!(await hasPlayedBefore(supabase, tournamentId, player.user_id, candidate.user_id))) {
+        opponent = candidate
+        break
+      }
+    }
 
     if (opponent) {
       pairings.push({ whiteId: player.user_id, blackId: opponent.user_id })
@@ -64,11 +70,11 @@ async function generateRoundRobinPairings(supabase: any, tournamentId: string, t
   const rotated = rotateArray(rotating, roundNumber - 1)
 
   const pairings: any[] = []
-  pairings.push({ whiteId: fixed, blackId: rotating[rotating.length - 1] })
+  pairings.push({ whiteId: fixed, blackId: rotated[rotated.length - 1] })
 
   for (let i = 1; i < half; i++) {
-    const p1 = rotating[i - 1]
-    const p2 = rotating[rotating.length - i]
+    const p1 = rotated[i - 1]
+    const p2 = rotated[rotated.length - i]
     pairings.push({ whiteId: p1, blackId: p2 })
   }
 
@@ -98,9 +104,10 @@ async function generateEliminationPairings(supabase: any, tournamentId: string, 
   const { data: profiles } = await supabase
     .from('profiles')
     .select('id, rating_blitz')
-    .in('id', `(${players.map(p => `'${p}'`).join(',')})`)
+    .in('id', players)
 
-  const ratingMap = new Map(profiles?.forEach(p => ratingMap.set(p.id, p.rating_blitz)) || [])
+  const ratingMap = new Map<string, number>()
+  profiles?.forEach(p => ratingMap.set(p.id, p.rating_blitz))
 
   players.sort((a, b) => (ratingMap.get(b) || 0) - (ratingMap.get(a) || 0))
 
@@ -189,7 +196,7 @@ export async function POST(
 
     const { data: tournament } = await supabase
       .from('tournaments')
-      .select('format, status, current_round')
+      .select('format, status, current_round, organizer_id')
       .eq('id', id)
       .single()
 
@@ -265,116 +272,4 @@ export async function POST(
       { status: 500 }
     )
   }
-}
-
-async function hasPlayedBefore(supabase: any, tournamentId: string, userId1: string, userId2: string): Promise<boolean> {
-  const { data } = await supabase
-    .from('tournament_pairings')
-    .select('id')
-    .eq('white_id', userId1)
-    .eq('black_id', userId2)
-    .single()
-  return !!data
-}
-
-async function generateSwissPairings(supabase: any, tournamentId: string, tournament: any, roundNumber: number): Promise<any[]> {
-  const { data: standings } = await supabase
-    .from('tournament_standings')
-    .select('user_id, score, buchholz, sonneborn_berger, games_played, wins, draws, losses')
-    .eq('tournament_id', tournamentId)
-    .order('rank', { ascending: true })
-
-  const pairings: any[] = []
-  const used = new Set<string>()
-
-  for (const player of standings || []) {
-    if (used.has(player.user_id)) continue
-
-    const opponent = (standings || []).find(p =>
-      !used.has(p.user_id) &&
-      p.user_id !== player.user_id &&
-      Math.abs(p.score - player.score) <= 0.5 &&
-      !(await hasPlayedBefore(supabase, tournamentId, player.user_id, p.user_id))
-    )
-
-    if (opponent) {
-      pairings.push({ whiteId: player.user_id, blackId: opponent.user_id })
-      used.add(player.user_id)
-      used.add(opponent.user_id)
-    } else {
-      pairings.push({ whiteId: player.user_id, blackId: null })
-    }
-  }
-
-  return pairings
-}
-
-async function generateRoundRobinPairings(supabase: any, tournamentId: string, tournament: any, roundNumber: number): Promise<any[]> {
-  const { data: participants } = await supabase
-    .from('tournament_participants')
-    .select('user_id')
-    .eq('tournament_id', tournamentId)
-    .eq('status', 'active')
-
-  const players = (participants || []).map(p => p.user_id)
-  const n = players.length
-
-  if (n % 2 !== 0) return []
-
-  const half = n / 2
-  const fixed = players[0]
-  const rotating = players.slice(1)
-
-  const rotated = rotateArray(rotating, roundNumber - 1)
-
-  const pairings: any[] = []
-  pairings.push({ whiteId: fixed, blackId: rotating[rotating.length - 1] })
-
-  for (let i = 1; i < half; i++) {
-    const p1 = rotating[i - 1]
-    const p2 = rotating[rotating.length - i]
-    pairings.push({ whiteId: p1, blackId: p2 })
-  }
-
-  return pairings
-}
-
-function rotateArray(arr: any[], rotations: number): any[] {
-  const len = arr.length
-  const result = new Array(len)
-  for (let i = 0; i < len; i++) {
-    result[(i + rotations) % len] = arr[i]
-  }
-  return result
-}
-
-async function generateEliminationPairings(supabase: any, tournamentId: string, tournament: any, roundNumber: number): Promise<any[]> {
-  const { data: participants } = await supabase
-    .from('tournament_participants')
-    .select('user_id')
-    .eq('tournament_id', tournamentId)
-    .eq('status', 'active')
-
-  const players = (participants || []).map(p => p.user_id)
-
-  if (players.length % 2 !== 0) return []
-
-  const { data: profiles } = await supabase
-    .from('profiles')
-    .select('id, rating_blitz')
-    .in('id', `(${players.map(p => `'${p}'`).join(',')})`)
-
-  const ratingMap = new Map()
-  profiles?.forEach(p => ratingMap.set(p.id, p.rating_blitz))
-
-  players.sort((a, b) => (ratingMap.get(b) || 0) - (ratingMap.get(a) || 0))
-
-  const pairings: any[] = []
-  for (let i = 0; i < players.length / 2; i++) {
-    const p1 = players[i]
-    const p2 = players[players.length - 1 - i]
-    pairings.push({ whiteId: p1, blackId: p2 })
-  }
-
-  return pairings
 }
