@@ -222,9 +222,8 @@ export default function ClubsPage() {
             </div>
           ) : (
             clubs.map(club => (
-              <Link
+              <article
                 key={club.id}
-                href={`/clubs/${club.id}`}
                 className="bg-surface border border-border rounded-xl p-4 hover:border-accent/50 transition-colors flex flex-col h-full"
               >
                 <div className="flex items-start gap-3 mb-3">
@@ -264,6 +263,7 @@ export default function ClubsPage() {
                     Join
                   </button>
                 </div>
+              </article>
             ))}
           )}
         </div>
